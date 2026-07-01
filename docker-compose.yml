@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  geyser:
+    build: .
+    container_name: geyser-standalone
+    restart: unless-stopped
+    ports:
+      - "19132:19132/udp"
+    volumes:
+      - geyser_data:/data
+    environment:
+      - TZ=Asia/Manila
+
+volumes:
+  geyser_data:
